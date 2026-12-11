@@ -44,7 +44,7 @@
   </div>
 
   <script>
-    // You can inject environment name from Helm ConfigMap or env var
+    ///// You can inject environment name from Helm ConfigMap or env var
     document.getElementById('env-name').textContent = "{{ .Values.env.ENV || 'staging' }}";
   </script>
 </body>
