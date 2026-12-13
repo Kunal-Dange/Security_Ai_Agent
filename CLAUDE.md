@@ -14,9 +14,7 @@ v5.0.0, and writes a self-contained HTML report. Full user docs: [README.md](REA
 
 ## Repo layout
 
-- `audit_agent/` — the application. **It is a nested git repo** (tracked as a gitlink
-  in this outer repo). Commit app changes inside `audit_agent/`, then commit the updated
-  pointer in the outer repo.
+- `audit_agent/` — the application (a normal folder of this repo).
   - `app/main.py` — FastAPI routes (UI + `/api/*`)
   - `app/engine.py` — audit orchestration (collect → redact → evaluate → AI → report)
   - `app/aws.py` — session/login, `client()`, `describe_error()`
@@ -76,5 +74,6 @@ python -m scripts.refresh_cis_catalog                  # CIS catalog review draf
 Append dated, one-line entries for decisions and lessons that aren't obvious from the code.
 Newest first. Remove entries that become wrong.
 
+- 2026-12-13 — `audit_agent/` converted from a local-only nested repo to a normal folder (its code had never reached GitHub); old inner history backed up at `~/audit_agent.git-backup`. `develop` merged into `main` and pushed.
 - 2026-12-13 — Added Ask AI chat (`/api/chat`, `app/ai/chat.py`, `static/chat.js`). Model gets a trimmed findings summary only (no raw evidence, no AWS tools); history lives in browser sessionStorage; `CHAT_EFFORT` defaults to `medium`.
 - 2026-12-12 — Added `CLAUDE.md` (project memory) and `skills.md` (workflow playbooks) at repo root.

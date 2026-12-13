@@ -55,10 +55,10 @@ update the matching skill here. All paths are relative to `audit_agent/`.
 4. Or via API: `curl -X POST http://127.0.0.1:8000/api/audits -H 'Content-Type: application/json' -d '{"regions":["ap-south-1"],"include_global":true}'`
 5. Report: `GET /reports/{audit_id}`; raw JSON: `GET /api/audits/{audit_id}/json`.
 
-## Skill: Commit changes (nested repo)
+## Skill: Commit changes
 
-1. Commit inside `audit_agent/` first (it is its own git repo).
-2. Then in the outer repo: `git add audit_agent <other files>` and commit the updated pointer.
+1. Run `pytest -q` in `audit_agent/` first.
+2. Stage files by name; `audit_agent/` is a normal folder of this repo (no nested repo).
 3. Never commit `.env`, `data/`, `.DS_Store`, or reports with real account data.
 
 ## Skill: Save something to memory
