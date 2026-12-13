@@ -52,6 +52,16 @@ Cost: roughly 4 requests for the CIS sections plus one per extra service discove
 
 Shared settings: `AI_MAX_CONCURRENCY` (default 1 for Ollama, 4 for Claude), `AI_MAX_EVIDENCE_CHARS` (evidence per request before it is split; default 30,000 for Ollama, 200,000 for Claude), `CLAUDE_FALLBACKS`.
 
+### Ask AI assistant
+
+Every page has an **Ask AI** button (bottom right). It opens a chat where you can ask about an audit: what to fix first, what a finding means, or how to remediate it (with AWS CLI or IaC examples). On a report page it discusses that audit; on the dashboard you pick a completed audit, or none for general AWS security questions.
+
+- It uses the same `AI_PROVIDER` as the CIS assessment (Ollama or Claude). With `AI_PROVIDER=off` the assistant says how to turn it on.
+- The model sees a summary of the audit only: failed and unknown checks, AI findings, and active Security Hub findings (already redacted, no raw evidence). It has no AWS credentials or tools and cannot change the account.
+- The conversation stays in the browser tab (sessionStorage) and is not saved on the server.
+- `CHAT_EFFORT` (default `medium`) sets Claude's effort for chat answers. With Claude, each question is a paid API request; the audit summary is cached between questions.
+- API: `POST /api/chat` with `{"audit_id": "<id or null>", "messages": [{"role": "user", "content": "What should I fix first?"}]}` returns `{"answer": "...", "model": "...", "usage": {...}}`.
+
 ### Updating the CIS catalog
 
 `app/cis/catalog.py` holds the reviewed list of CIS v5.0.0 recommendations (paraphrased, with Security Hub mappings). To check it against the latest CIS release:
@@ -157,6 +167,7 @@ Never expose port 8000 publicly without authentication and TLS.
 - `GET /api/audits/{audit_id}` - audit status and summary
 - `GET /reports/{audit_id}` - rendered HTML report
 - `GET /api/audits/{audit_id}/json` - raw JSON result
+- `POST /api/chat` - ask the AI about an audit's findings (see Ask AI assistant)
 
 Example:
 
